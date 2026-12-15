@@ -10,9 +10,9 @@ I'm **Canyang (Richard) Wang**, an Electrical and Computer Engineering MEng stud
 
 I replaced 16 silent database fallbacks with retryable errors so operators could tell an outage from an empty result. I also built a catalog for 27 repositories that cut the context each AI worker needed from **6,500 to 300 tokens**.
 
-**Alphawave Semi** · Software Engineering / DevOps
+**Alphawave Semi** (now part of Qualcomm) · Software Engineering / DevOps
 
-More than **60 engineers** used my Python tools to schedule chip design runs and analyze the results. Automation cut hands-on time per run by about **two-thirds**. I also built cluster utilization dashboards and Tcl shortcuts for Synopsys tools.
+I built Python tools to schedule recurring jobs and analyze their results. More than **60 engineers** adopted the tools, reducing hands-on time per run by about **two-thirds**. I also built cluster utilization dashboards and Tcl shortcuts for Synopsys tools.
 
 ### Selected projects
 
