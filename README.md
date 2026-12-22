@@ -5,48 +5,43 @@
   </picture>
 </p>
 
-**Hey, I’m Richard.** I’m a backend developer in Toronto. I like automating repetitive work and chasing bugs that look like perfectly good results.
+**Hey, I’m Richard.** I build backend systems and local AI tools in Toronto.
 
-At Alphawave Semi, I wrote Python tools so engineers could stop scheduling jobs and checking results by hand. At Geotab, I learned to be suspicious of an empty dashboard. A ClickHouse outage looked exactly like a query that found nothing. I made those failures visible and gave people a way to retry.
+At **Alphawave Semi**, I automated job scheduling and result checks in Python. At **Geotab**, I helped people tell an empty dashboard from a ClickHouse outage and retry failed queries.
 
-<details>
-<summary><strong>What if the SQL runs fine and the answer is still wrong?</strong></summary>
+[Personal site](https://richard202019wang.github.io/Personal-CV/) · [LinkedIn](https://www.linkedin.com/in/canyang-wang-758b58254) · [Email me](mailto:canyangwangrichard@gmail.com)
 
-During a Geotab team challenge, a query overcounted open Jira issues. The interesting part was what happened before the query ran. How had the agent picked its table?
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/stack-mobile.png">
+    <img width="100%" src="assets/stack.png" alt="Tech stack. Languages — Java, C#, Python, TypeScript, JavaScript, SQL, C++, R, Bash. Backend &amp; web — Spring Boot, ASP.NET Core, Django REST, React, Node.js. Data systems — PostgreSQL, pgvector, Redis, BigQuery, ClickHouse, SQLite. AI &amp; retrieval — Ollama, RAG, Vector search, Reranking, PyTorch, scikit-learn. Infrastructure — Docker, Kubernetes, Terraform, Helm, Argo CD, GitHub Actions. Observability &amp; testing — OpenTelemetry, Grafana, Tempo, Prometheus, Playwright, JUnit.">
+  </picture>
+</p>
 
-I built the core of `workflow-bq-smart`, which checks the catalog and DataHub metadata for stale or deprecated tables before running SQL. I now look at the source an agent chose as closely as the query it wrote.
+## <img src="assets/data.png" width="28" alt=""> Geotab · The extra 51%
 
-</details>
+Our SQL ran cleanly, but the count of open Jira issues was **51% too high**. The first thing I’d check now is which table the agent chose.
 
-## What I’m building
+For our team challenge, I built the core of `workflow-bq-smart` to check the BigQuery catalog and DataHub for stale or deprecated tables before running SQL. With that check, the agent got the count right.
 
-I wanted to find a photo by asking *“Where’s that picture of the cat?”* in English or Chinese, even if I’d never given it a title. That turned into [**Memora**](https://github.com/Richard202019Wang/Memora), a local AI notebook I’m building with Java, Spring Boot and PostgreSQL on my Mac.
+## <img src="assets/book.png" width="28" alt=""> Memora · Two birthdays
 
-One day I asked it *“When’s the birthday?”* It gave me a correct date. **There were two birthdays in my notes.**
+I started [**Memora**](https://github.com/Richard202019Wang/Memora) so I could find an untitled cat photo by asking in English or Chinese. It’s a local AI notebook that runs on my Mac.
 
-<details>
-<summary><strong>How would you debug the missing birthday?</strong></summary>
+> I asked *“When’s the birthday?”* and got one correct date. **There were two in my notes.**
 
-I split the problem in two. Did search find both notes? If it did, which ones did the model actually use?
-
-I [tested the reading step](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/retrieval.md#phase-3-multi-source-reading-trial) with the same local model. For small groups of short notes, one pass looks at each part of the question. Another checks which notes support the answer. If they disagree, a third reads the notes in reverse order.
-
-The detail I care about is in [`selectTogether()`](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/NotebookAssistant.java#L346-L363). After reversing the list, the first item is a different note. The votes have to follow the note ID. I keep a note if at least two passes picked it.
-
-</details>
+I [tested the reading step](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/retrieval.md#phase-3-multi-source-reading-trial) separately from search. For short notes, the model picks sources twice. If the picks differ, it reads the notes in reverse. [`selectTogether()`](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/NotebookAssistant.java#L346-L363) keeps each note that gets two votes, tracking it by ID as the order changes.
 
 [Try the sample notebook](https://richard202019wang.github.io/Memora/#demo) · [Explore the code](https://github.com/Richard202019Wang/Memora)
 
-## If you like reading code
+## <img src="assets/terminal.png" width="26" alt=""> Inside Memora
 
-- **[Can two workers share a queue?](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L65-L94)** I use PostgreSQL’s `SKIP LOCKED` so a second worker can pick up another import.
-- **[What if I edit a note after the AI quotes it?](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/web/src/assistant/SourceReader.tsx#L101-L125)** The React reader shows the latest text and drops the old highlight.
-- **[Where did those three seconds go?](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/tracing.md#worked-example)** In this trace, ranking the notes took longer than reading them.
+[**PostgreSQL**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L65-L94) · How two workers share an import queue with `SKIP LOCKED`.<br>
+[**React**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/web/src/assistant/SourceReader.tsx#L101-L125) · Why I drop a citation highlight when the underlying note changes.<br>
+[**Tracing**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/tracing.md#worked-example) · A three-second request where ranking the notes took longer than reading them.
 
-## Other things I’ve explored
+## <img src="assets/box.png" width="26" alt=""> Side projects
 
-[Part-of-speech tagging](https://github.com/Richard202019Wang/AI-MI-Tagger/blob/main/tagger.py#L186-L207) in Python, [COVID-19 mortality in Canada](https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/Reasearch%20on%20factors%20influence%20new%20death%20by%20Covid-19%20using%20multiple%20linear%20regression%20model.pdf) with [regression models in R](https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/final%20part3.Rmd), and [TFClub](https://github.com/Richard202019Wang/TFCLUB-Full-Stack), a web app for finding fitness classes in Toronto.
-
-If you’re building local search, I’d love to hear how you handle a question with more than one good answer.
-
-[Email me](mailto:canyangwangrichard@gmail.com) · [Personal site](https://richard202019wang.github.io/Personal-CV/) · [LinkedIn](https://www.linkedin.com/in/canyang-wang-758b58254)
+[**COVID-19 mortality in Canada**](https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/Reasearch%20on%20factors%20influence%20new%20death%20by%20Covid-19%20using%20multiple%20linear%20regression%20model.pdf) · [Regression analysis in R](https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/final%20part3.Rmd)<br>
+[**Part-of-speech tagging**](https://github.com/Richard202019Wang/AI-MI-Tagger/blob/main/tagger.py#L186-L207) · Predicting word classes in Python<br>
+[**TFClub**](https://github.com/Richard202019Wang/TFCLUB-Full-Stack) · Finding fitness classes in Toronto
