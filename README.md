@@ -5,9 +5,9 @@
   </picture>
 </p>
 
-**Hey, I’m Richard.** I build backend systems and local AI tools in Toronto.
+**Hi, I’m Richard.** I’m a software developer in Toronto. I write backend services in Java and C#, and I reach for Python when I catch myself doing the same thing twice.
 
-At **Alphawave Semi**, I automated job scheduling and result checks in Python. At **Geotab**, I helped people tell an empty dashboard from a ClickHouse outage and retry failed queries.
+I started [**Memora**](https://github.com/Richard202019Wang/Memora) because I wanted to find photos without naming or tagging them first. Now I can ask *“Where’s that photo of the cat?”* in English or Chinese, all on my Mac.
 
 [Personal site](https://richard202019wang.github.io/Personal-CV/) · [LinkedIn](https://www.linkedin.com/in/canyang-wang-758b58254) · [Email me](mailto:canyangwangrichard@gmail.com)
 
@@ -25,8 +25,6 @@ Our SQL ran cleanly, but the count of open Jira issues was **51% too high**. The
 For our team challenge, I built the core of `workflow-bq-smart` to check the BigQuery catalog and DataHub for stale or deprecated tables before running SQL. With that check, the agent got the count right.
 
 ## <img src="assets/book.png" width="28" alt=""> Memora · Two birthdays
-
-I started [**Memora**](https://github.com/Richard202019Wang/Memora) so I could find an untitled cat photo by asking in English or Chinese. It’s a local AI notebook that runs on my Mac.
 
 > I asked *“When’s the birthday?”* and got one correct date. **There were two in my notes.**
 
