@@ -36,9 +36,47 @@ I [tested the reading step](https://github.com/Richard202019Wang/Memora/blob/536
 
 ## <img src="assets/terminal.png" width="26" alt=""> Inside Memora
 
-[**PostgreSQL**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L65-L94) · How two workers share an import queue with `SKIP LOCKED`.<br>
-[**React**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/web/src/assistant/SourceReader.tsx#L101-L125) · Why I drop a citation highlight when the underlying note changes.<br>
-[**Tracing**](https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/tracing.md#worked-example) · A three-second request where ranking the notes took longer than reading them.
+<table>
+  <tr>
+    <td width="78" align="center"><img src="assets/retrieval.png" width="52" alt=""></td>
+    <td>
+      <strong>AI &amp; RAG</strong><br>
+      I rerank notes without dropping candidates, then check which ones support the answer.<br>
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/NoteIndex.java#L331-L356">Hybrid&nbsp;search</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/LocalReranker.java#L80-L117">Reranking</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/ShortNoteReader.java#L187-L218">Evidence&nbsp;check</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="78" align="center"><img src="assets/workers.png" width="52" alt=""></td>
+    <td>
+      <strong>Distributed Systems</strong><br>
+      Workers use PostgreSQL’s <code>SKIP&nbsp;LOCKED</code> to claim separate jobs. Retries use exponential backoff.<br>
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L65-L90">Queue&nbsp;locking</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L91-L103">Retry&nbsp;logic</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="78" align="center"><img src="assets/spans.png" width="52" alt=""></td>
+    <td>
+      <strong>Observability</strong><br>
+      In a 3.30s trace, ranking took 1.60s and reading took 1.31s.<br>
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/ops/LocalTracing.java#L86-L124">OpenTelemetry&nbsp;spans</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/tracing.md#worked-example">Grafana&nbsp;trace</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="78" align="center"><img src="assets/recovery.png" width="52" alt=""></td>
+    <td>
+      <strong>DevOps &amp; Reliability</strong><br>
+      I test upgrades on a database copy. If a health check fails, the old version restarts on the original.<br>
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/.github/workflows/verify.yml#L112-L139">CI/CD</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/delivery.py#L152-L192">Rollback</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/private-backup.py#L41-L59">Encrypted&nbsp;backups</a> ·
+      <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/verify-backup.sh#L24-L49">Restore&nbsp;test</a>
+    </td>
+  </tr>
+</table>
 
 ## <img src="assets/box.png" width="26" alt=""> Side projects
 
